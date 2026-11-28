@@ -1,0 +1,21 @@
+# 로컬 개발용. 운영용 구성은 docker-compose.prod.yml 로 따로 둔다.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: haruhome-postgres
+    environment:
+      POSTGRES_DB: haruhome
+      POSTGRES_USER: haruhome
+      POSTGRES_PASSWORD: haruhome
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U haruhome -d haruhome"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
