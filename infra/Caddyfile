@@ -1,0 +1,6 @@
+# DOMAIN 은 .env 에서 온다. 인증서는 Caddy 가 자동으로 받는다.
+# reverse_proxy 는 WebSocket 업그레이드도 그대로 넘긴다.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:8080
+}
