@@ -20,7 +20,8 @@ spring:
     enabled: true
 
 server:
-  port: 8080
+  # 로컬 기본값은 8090. 운영 컨테이너는 compose 가 SERVER_PORT=8080 을 준다.
+  port: ${SERVER_PORT:8090}
   forward-headers-strategy: framework
   shutdown: graceful
 

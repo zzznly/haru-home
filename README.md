@@ -11,7 +11,7 @@
 
 ```bash
 make up        # Postgres 실행
-make server    # 서버 실행 (http://localhost:8080)
+make server    # 서버 실행 (http://localhost:8090)
 make app       # 앱 실행
 ```
 

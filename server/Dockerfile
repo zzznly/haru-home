@@ -18,5 +18,5 @@ USER haruhome
 COPY --from=build /workspace/app.jar app.jar
 EXPOSE 8080
 # 2GB 인스턴스에서 Postgres 와 함께 돌므로 힙을 제한한다. 운영 compose 의 JAVA_OPTS 로 덮어쓴다.
-ENV JAVA_OPTS="-Xmx512m"
+ENV JAVA_OPTS="-Xmx512m" SERVER_PORT=8080
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]
