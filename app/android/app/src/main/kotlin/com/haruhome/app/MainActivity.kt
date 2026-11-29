@@ -1,4 +1,4 @@
-package com.haruhome.haruhome
+package com.haruhome.app
 
 import io.flutter.embedding.android.FlutterActivity
 
