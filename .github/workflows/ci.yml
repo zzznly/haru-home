@@ -12,12 +12,19 @@ jobs:
         working-directory: server
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: astral-sh/setup-uv@v6
         with:
-          distribution: temurin
-          java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew test
+          version: "0.13.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      # 테스트가 Postgres 컨테이너를 직접 띄운다 (러너에 Docker 가 있다).
+      - run: uv run pytest
+      - name: openapi.json 이 코드와 맞는지 확인
+        run: |
+          uv run python -m scripts.export_openapi
+          git diff --exit-code openapi.json
 
   app:
     runs-on: ubuntu-latest
@@ -26,11 +33,12 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/setup-node@v4
         with:
-          flutter-version: 3.47.2
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
