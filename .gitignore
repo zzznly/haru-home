@@ -11,15 +11,5 @@
 *.iml
 .vscode/
 
-# server (Gradle)
-server/build/
-server/.gradle/
-server/out/
-
-# app (Flutter)
-app/build/
-app/.dart_tool/
-app/.flutter-plugins
-app/.flutter-plugins-dependencies
-app/android/key.properties
-app/android/app/*.jks
+# server (Python) — 세부 항목은 server/.gitignore
+# app (Expo) — 세부 항목은 app/.gitignore
