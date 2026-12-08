@@ -16,7 +16,7 @@ up() {
 
 healthy() {
   for _ in $(seq 1 30); do
-    if curl -fsS http://127.0.0.1:8080/actuator/health | grep -q '"status":"UP"'; then
+    if curl -fsS http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then
       return 0
     fi
     sleep 3
@@ -27,7 +27,7 @@ healthy() {
 up "$NEW_TAG"
 if healthy; then
   echo "$NEW_TAG" > "$TAG_FILE"
-  curl -fsS http://127.0.0.1:8080/actuator/info; echo
+  curl -fsS http://127.0.0.1:8000/health; echo
   docker image prune -f > /dev/null
   exit 0
 fi
