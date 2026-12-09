@@ -38,7 +38,7 @@
 - 화면마다 로딩 · 성공 · 빈 상태 · 실패 네 가지를 구분해 그린다.
 - 쿼리 키는 가구 ID로 시작한다.
 - 색 · 글자 · 간격은 `src/core/theme` 의 토큰만 쓴다. 화면에 색 값을 직접 쓰지 않는다.
-- Expo 패키지는 `npx expo install` 로 추가한다. Expo API는 `app/AGENTS.md` 의 안내대로 버전에 맞는 문서를 확인하고 쓴다.
+- Expo 패키지는 `npx expo install` 로 추가한다. Expo API는 `app/CLAUDE.md` 의 안내대로 버전에 맞는 문서를 확인하고 쓴다.
 
 ## 하지 않는 것
 
