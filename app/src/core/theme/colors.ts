@@ -21,6 +21,10 @@ export const colors = {
   memberASoft: '#DDEDE3',
   memberB: '#E07A5F',
   memberBSoft: '#FBE5DD',
+
+  /** 카카오 로그인 버튼 (카카오 디자인 가이드의 고정 색). */
+  kakao: '#FEE500',
+  kakaoInk: '#191919',
 } as const;
 
 /** 멤버 색 한 쌍(진한 색 · 옅은 배경색). */

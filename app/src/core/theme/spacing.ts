@@ -13,6 +13,7 @@ export const spacing = {
 /** 모서리 반경 토큰. */
 export const radius = {
   chip: 8,
+  tag: 10,
   field: 12,
   button: 14,
   tile: 16,
