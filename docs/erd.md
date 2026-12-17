@@ -21,8 +21,6 @@
 
 [Mermaid Chart에서 ERD 보기 (링크)](https://mermaid.ai/d/8978b778-e3a1-4f94-bf51-d25da39af0e0)
 
-![1차 테이블 ERD](./haruhome-erd-1.png)
-
 ```mermaid
 erDiagram
     app_user ||--o{ refresh_token : "로그인 기기"
@@ -68,7 +66,7 @@ erDiagram
     refresh_token {
         uuid id PK
         uuid user_id FK
-        uuid family_id "같은 로그인에서 이어진 토큰 묶음"
+        uuid session_id "같은 로그인에서 이어진 토큰 묶음"
         text token_hash UK
         timestamptz expires_at
         timestamptz revoked_at "NULL 허용"
@@ -245,7 +243,7 @@ erDiagram
 | 테이블 | UNIQUE · CHECK | 인덱스 | FK 삭제 시 |
 | --- | --- | --- | --- |
 | `app_user` | `email`, `kakao_id` 각각 UNIQUE. 둘 중 하나는 있어야 함(활성 계정) | — | — |
-| `refresh_token` | `token_hash` UNIQUE | `(user_id)`, `(family_id)` | `user_id` CASCADE |
+| `refresh_token` | `token_hash` UNIQUE | `(user_id)`, `(session_id)` | `user_id` CASCADE |
 | `terms_agreement` | `(user_id, type, version)` UNIQUE | — | `user_id` CASCADE |
 | `membership` | `(household_id, user_id)` UNIQUE. 가구당 활성 관리자 1명: `(household_id) WHERE role='admin' AND status='active'` 부분 UNIQUE | `(user_id)` | `household_id` CASCADE, `user_id` RESTRICT |
 | `invite` | `code` UNIQUE | `(household_id)` | `household_id` CASCADE |
@@ -331,7 +329,7 @@ erDiagram
 | 2 | 한 사용자가 여러 집에 속할 수 있는가? | 스키마는 허용, 앱은 한 집만 | `(household_id, user_id)` UNIQUE 만 둔다. 집 나가고 다른 집에 들어가는 흐름이 자연스럽다 | `user_id` UNIQUE 로 한 집만 허용 |
 | 3 | 탈퇴한 `app_user` 행은? | 행은 남기고 개인 정보를 비운다 | `membership.user_id` 가 깨지지 않는다 | 행을 지우고 `membership.user_id` 를 NULL 허용 |
 | 4 | 비밀번호 해시 위치 | `app_user.password_hash` | 로그인 수단이 둘뿐이라 테이블을 나눌 만큼 복잡하지 않다 | `auth_identity(user_id, provider, subject, secret_hash)` 로 분리 |
-| 5 | 리프레시 토큰 재사용 감지 | `family_id` + `revoked_at` | 이미 폐기된 토큰이 다시 오면 같은 `family_id` 를 전부 폐기한다 | `revoked_at` 만 두고 해당 토큰만 거부 |
+| 5 | 리프레시 토큰 재사용 감지 | `session_id` + `revoked_at` | 이미 폐기된 토큰이 다시 오면 같은 `session_id` 를 전부 폐기한다 | `revoked_at` 만 두고 해당 토큰만 거부 |
 | 6 | 가구당 관리자 한 명 | DB 부분 UNIQUE 인덱스 | 관리자 넘기기에서 동시 요청이 와도 둘이 되지 않는다 | 서비스 코드에서만 검사 |
 | 7 | 초대 코드 | 한 번 쓰면 끝 (`used_by`, `used_at`) | 12장 테스트 "사용된 초대 코드 거부"에 맞췄다 | 가구 공용 코드, 만료 전까지 여러 명 사용 |
 | 8 | 일정 참여자 | `event_participant` 테이블 | `membership` FK를 걸 수 있다 | `event.participants uuid[]` |
