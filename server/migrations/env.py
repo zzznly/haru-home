@@ -3,6 +3,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+import app.auth.models  # noqa: F401
 from app.common.config import get_settings
 from app.common.db import Base
 
