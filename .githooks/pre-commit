@@ -1,0 +1,17 @@
+#!/bin/sh
+# 커밋 전에 서버 코드의 린트와 포맷을 검사한다 (CI 의 ruff 단계와 같다).
+# 연결: git config core.hooksPath .githooks   건너뛰기: git commit --no-verify
+set -e
+
+# 서버 파일이 커밋에 없으면 검사하지 않는다.
+if ! git diff --cached --name-only --diff-filter=ACMR | grep -q '^server/'; then
+  exit 0
+fi
+
+cd "$(git rev-parse --show-toplevel)/server"
+
+if ! uv run ruff check . || ! uv run ruff format --check .; then
+  echo ""
+  echo "커밋 중단: server/ 에서 'uv run ruff check --fix . && uv run ruff format .' 을 실행한 뒤 다시 커밋하세요."
+  exit 1
+fi
